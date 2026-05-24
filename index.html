@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<title>此生相逢有約，一生為你而守 — 蔡縉譽生命故事書 (電腦優化版)</title>
+<title>此生相逢有約，一生為你而守 — 蔡縉譽生命故事書</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500;700&family=Ma+Shan+Zheng&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -15,7 +15,6 @@
   --gold: #C8973E;
   --light-gold: #E8C97A;
   --dark-gold: #8E6A1E;
-  --page-gap: 0px;
 }
 
 *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
@@ -23,7 +22,7 @@
 html, body {
   width: 100%;
   min-height: 100vh;
-  background: #2a1a10; /* 更沉穩的仿古背景 */
+  background: #2a1a10;
   font-family: 'Noto Serif TC', serif;
   display: flex;
   align-items: center;
@@ -31,7 +30,6 @@ html, body {
   padding: 24px 32px;
 }
 
-/* 外殼：讓書籍在電腦上有呼吸感，且置中 */
 #shell {
   display: flex;
   flex-direction: column;
@@ -43,41 +41,36 @@ html, body {
   gap: 20px;
 }
 
-/* 書籍本體 — 固定比例且寬度舒適，適合電腦閱讀 */
 #book {
   width: 100%;
   max-width: 1200px;
   height: auto;
-  aspect-ratio: 4 / 3; /* 穩定的書本比例，在電腦上不會過長或過扁 */
+  aspect-ratio: 4 / 3;
   min-height: 580px;
   position: relative;
   background: #2e241e;
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 4px 12px rgba(0,0,0,0.3);
-  transition: all 0.2s;
 }
 
-/* 所有頁面鋪滿 BOOK 容器 */
 .page {
   position: absolute;
   inset: 0;
   background: var(--cream);
   display: none;
-  overflow-y: auto;    /* 若內文過長可滾動，但版面設計已確保大多不需滾動 */
+  overflow-y: auto;
   overflow-x: hidden;
   scrollbar-width: thin;
 }
 .page.active { display: flex; }
 
-/* 紙張質感 + 更細膩的紋理 */
 .page::before {
   content:'';
   position:absolute; inset:0;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
   pointer-events:none; z-index:20;
 }
-/* 書脊陰影 */
 .page::after {
   content:'';
   position:absolute; left:0; top:0; bottom:0; width:28px;
@@ -85,11 +78,9 @@ html, body {
   pointer-events:none; z-index:21;
 }
 
-/* 動畫 */
 @keyframes pgIn { from{ opacity:0; transform:translateX(10px); } to{ opacity:1; transform:translateX(0); } }
 .page.active { animation: pgIn 0.4s cubic-bezier(0.2,0.9,0.4,1.1); }
 
-/* ----------------------------- 頁面內層佈局 ----------------------------- */
 .page-inner {
   width: 100%;
   height: 100%;
@@ -99,7 +90,6 @@ html, body {
   z-index: 2;
 }
 
-/* 封面特殊 */
 .cover .page-inner {
   flex-direction: column;
   align-items: center;
@@ -110,7 +100,6 @@ html, body {
   text-align: center;
 }
 
-/* 雙欄版面 (照片區塊 + 文字區塊) 更平衡 */
 .two-col .page-inner {
   flex-direction: row;
   gap: 20px;
@@ -133,7 +122,7 @@ html, body {
   padding: 8px 8px 8px 12px;
   overflow-y: auto;
 }
-/* 全文字頁面 */
+
 .full-text .page-inner {
   flex-direction: column;
   align-items: center;
@@ -142,14 +131,13 @@ html, body {
   padding: 6% 9%;
   background: linear-gradient(145deg, #FCF7EA, #F4E9CF);
 }
-/* 目錄頁 */
+
 .toc .page-inner {
   flex-direction: column;
   justify-content: center;
   padding: 6% 10%;
 }
 
-/* 統一響應: 電腦寬螢幕時調整內距，保持舒適 */
 @media (min-width: 1400px) {
   .page-inner { padding: 36px 44px; }
   .two-col .col-photo { width: 35%; }
@@ -161,8 +149,30 @@ html, body {
   .col-photo { width: 40%; }
 }
 
-/* ----------------------------- 元件風格 (電腦上字體易讀) ----------------------------- */
-.ph {
+/* 照片樣式 */
+.photo-frame {
+  background: rgba(230, 215, 175, 0.45);
+  border: 1.5px dashed var(--light-brown);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+.photo-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+.photo-caption {
+  font-size: 0.7rem;
+  color: var(--mid-brown);
+  text-align: center;
+  font-style: italic;
+  letter-spacing: 1px;
+  margin-top: 6px;
+}
+
+.ph-placeholder {
   background: rgba(230, 215, 175, 0.45);
   border: 1.5px dashed var(--light-brown);
   border-radius: 12px;
@@ -171,23 +181,17 @@ html, body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
 }
 .ph-icon { font-size: 2.2rem; opacity: 0.6; margin-bottom: 6px; }
 .ph-text { font-size: 0.85rem; color: #7b5e51; line-height: 1.5; text-align: center; }
 .ph-ai { font-size: 0.7rem; background: #f3e9cf; border-radius: 20px; padding: 2px 12px; margin-top: 8px; display: inline-block; }
-.ph-caption { font-size: 0.7rem; color: var(--mid-brown); text-align: center; font-style: italic; letter-spacing: 1px; margin-top: 4px; }
 
-/* 章節標記 */
 .ch-tag { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
 .ch-badge { font-size: 0.85rem; font-family: 'Lora', serif; font-style: italic; background: rgba(200,151,62,0.12); border: 1px solid rgba(200,151,62,0.5); border-radius: 30px; padding: 2px 14px; color: var(--gold); letter-spacing: 1px; }
 .ch-sub { font-size: 0.75rem; color: var(--light-brown); letter-spacing: 2px; }
 
-/* 主標題 */
 .pg-title {
   font-family: 'Ma Shan Zheng', cursive;
-  font-size: 2rem;  /* 電腦上固定相對適中，再用 clamp 微調 */
   font-size: clamp(26px, 3vw, 42px);
   color: var(--deep-brown);
   letter-spacing: 6px;
@@ -233,7 +237,6 @@ html, body {
 .divider span { color: var(--gold); font-size: 1rem; }
 .divider::before, .divider::after { content:''; flex:1; height:1px; background: linear-gradient(90deg, transparent, var(--light-gold), transparent); }
 
-/* 目錄列表 */
 .toc-title { font-family: 'Ma Shan Zheng', cursive; font-size: 2rem; letter-spacing: 8px; margin-bottom: 20px; }
 .toc-list { list-style: none; margin-top: 8px; }
 .toc-list li {
@@ -247,12 +250,10 @@ html, body {
 .toc-main { font-size: 0.95rem; color: var(--mid-brown); letter-spacing: 1px; flex: 1; }
 .toc-hint { font-size: 0.7rem; color: #b28b6f; font-style: italic; padding-left: 6px; }
 
-/* 結尾頁 */
 .ending-lines { margin: 18px 0; display: flex; flex-direction: column; gap: 8px; }
 .eline { font-family: 'Ma Shan Zheng', cursive; font-size: 1.3rem; color: var(--deep-brown); letter-spacing: 3px; }
 .eline.gold { color: var(--gold); }
 
-/* 頁碼 */
 .pg-num, .pg-num-l {
   position: absolute;
   bottom: 18px;
@@ -265,7 +266,6 @@ html, body {
 .pg-num { right: 28px; }
 .pg-num-l { left: 28px; }
 
-/* 導航列 (電腦上好點按) */
 #nav {
   display: flex;
   align-items: center;
@@ -289,13 +289,11 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: bold;
 }
 .nbtn:hover:not(:disabled) {
   background: var(--gold);
   color: #2e241e;
   transform: scale(1.05);
-  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
 }
 .nbtn:disabled { opacity: 0.3; cursor: default; }
 #pg-ind {
@@ -304,7 +302,6 @@ html, body {
   letter-spacing: 4px;
   min-width: 150px;
   text-align: center;
-  font-weight: 500;
 }
 #dots { display: flex; gap: 10px; margin-top: 6px; }
 .dot {
@@ -313,15 +310,14 @@ html, body {
   border-radius: 50%;
   background: rgba(200,151,62,0.4);
   transition: 0.2s;
+  cursor: pointer;
 }
-.dot.on { background: var(--gold); transform: scale(1.2); box-shadow: 0 0 5px #ffdf9c; }
+.dot.on { background: var(--gold); transform: scale(1.2); }
 
-/* 優化電腦閱讀時滾動條美觀 */
 .page::-webkit-scrollbar { width: 6px; }
 .page::-webkit-scrollbar-track { background: #efe0ba; border-radius: 4px; }
 .page::-webkit-scrollbar-thumb { background: #cfa668; border-radius: 4px; }
 
-/* 封面微調 */
 .cover-title1 {
   font-family: 'Ma Shan Zheng', cursive;
   font-size: clamp(32px, 5vw, 64px);
@@ -342,16 +338,15 @@ html, body {
 <div id="shell">
 
 <div id="book">
-  <!-- 封面 -->
+  <!-- 封面 P0 -->
   <div class="page cover active" data-idx="0">
     <div class="page-inner">
       <div class="orn" style="font-size:1.4rem;">✦ ✦ ✦</div>
       <div class="cover-title1">此生相逢有約</div>
       <div class="cover-title2">一生為你而守</div>
       <div class="divider"><span>✦</span></div>
-      <div class="ph cover-ph">
-        <div class="ph-icon">🖼️</div>
-        <div class="ph-text">一對夫妻在小路前的身影<br>或黃昏牽手背影</div>
+      <div class="photo-frame cover-ph">
+        <img src="images/cover.jpg" alt="封面照片" onerror="this.parentElement.innerHTML='<div class=ph-placeholder><div class=ph-icon>🖼️</div><div class=ph-text>請放入 cover.jpg<br>夫妻牽手或合照</div></div>'">
       </div>
       <div class="divider"><span>✦</span></div>
       <div class="cover-name">蔡縉譽　生命故事書</div>
@@ -359,7 +354,7 @@ html, body {
     </div>
   </div>
 
-  <!-- 目錄 -->
+  <!-- 目錄 P1 -->
   <div class="page toc" data-idx="1">
     <div class="page-inner">
       <div class="toc-title">目　　錄</div>
@@ -383,42 +378,256 @@ html, body {
     <div class="pg-num">目　錄</div>
   </div>
 
-  <!-- 後續所有頁面，完整保留內容並調整兩欄比例、文字舒適度 -->
+  <!-- P2 緣的開始 -->
   <div class="page two-col" data-idx="2">
-    <div class="page-inner"><div class="col-photo"><div class="ph" style="aspect-ratio:4/3;"><div class="ph-icon">🖼️</div><div class="ph-text">童年舊照<br>或北港故居、老厝<br>對門空地的場景照</div></div><div class="ph-caption">北港故居，那條我們都記得的小路</div></div><div class="col-text"><div class="ch-tag"><span class="ch-badge">起</span><span class="ch-sub">第一頁</span></div><div class="pg-title">緣的開始</div><div class="pg-subtitle">對門，是我們最初相遇的地方。</div><p class="body">媽媽回娘家的那一年，你才三歲。而她，就住在對門。</p><p class="body">大人把我們放在一起玩，沒有人說「這是緣分」，只是院子裡多了一個孩子的笑聲，從那天起，就再沒有離開過。</p><p class="body">鄉下的老厝，對門相望，連空氣都帶著一種說不清的熟悉感。後來才懂，那不是熟悉——那是命。</p><div class="quote"><div class="quote-text">「我們在那個時候就認識了。」</div></div></div></div><div class="pg-num-l">緣　的　開　始</div><div class="pg-num">1</div>
+    <div class="page-inner">
+      <div class="col-photo">
+        <div class="photo-frame">
+          <img src="images/old-house.jpg" alt="北港故居" onerror="this.parentElement.innerHTML='<div class=ph-placeholder><div class=ph-icon>🖼️</div><div class=ph-text>old-house.jpg<br>北港故居或老厝</div></div>'">
+        </div>
+        <div class="photo-caption">北港故居，那條我們都記得的小路</div>
+      </div>
+      <div class="col-text">
+        <div class="ch-tag"><span class="ch-badge">起</span><span class="ch-sub">第一頁</span></div>
+        <div class="pg-title">緣的開始</div>
+        <div class="pg-subtitle">對門，是我們最初相遇的地方。</div>
+        <p class="body">媽媽回娘家的那一年，你才三歲。而她，就住在對門。</p>
+        <p class="body">大人把我們放在一起玩，沒有人說「這是緣分」，只是院子裡多了一個孩子的笑聲，從那天起，就再沒有離開過。</p>
+        <p class="body">鄉下的老厝，對門相望，連空氣都帶著一種說不清的熟悉感。後來才懂，那不是熟悉——那是命。</p>
+        <div class="quote"><div class="quote-text">「我們在那個時候就認識了。」</div></div>
+      </div>
+    </div>
+    <div class="pg-num-l">緣　的　開　始</div><div class="pg-num">1</div>
   </div>
+
+  <!-- P3 童年模樣 -->
   <div class="page two-col" data-idx="3">
-    <div class="page-inner"><div class="col-photo"><div class="ph" style="aspect-ratio:4/3;"><div class="ph-icon">🖼️</div><div class="ph-text">鄉下空地、田埂<br>院子、老房子等景物照片</div></div><div class="ph-caption">田間小路，奔跑的童年</div></div><div class="col-text"><div class="ch-tag"><span class="ch-badge">起</span><span class="ch-sub">第二頁</span></div><div class="pg-title">童年模樣</div><div class="pg-subtitle">在田埂與院子裡奔跑的孩子</div><p class="body">那時候沒有說緣分，只有田邊的土味、埕前的陽光，和跑不完的院子。</p><p class="body">在鄉下長大的孩子，知道怎麼追著風跑，也知道怎麼在傍晚的炊煙裡找到回家的方向。彼此的名字，那時候還說不清楚，卻已經刻進了記憶裡，再也抹不去。</p><p class="body">不需要承諾，不需要語言，只是一起長大這件事，已經悄悄把兩個孩子的命運，織在了一起。</p><div class="quote"><div class="quote-text">「沒有說緣分，卻把彼此刻進了記憶裡。」</div></div></div></div><div class="pg-num-l">童　年　模　樣</div><div class="pg-num">2</div>
+    <div class="page-inner">
+      <div class="col-photo">
+        <div class="photo-frame">
+          <img src="images/childhood-field.jpg" alt="童年田埂" onerror="this.parentElement.innerHTML='<div class=ph-placeholder><div class=ph-icon>🖼️</div><div class=ph-text>childhood-field.jpg<br>田埂或院子老照片</div></div>'">
+        </div>
+        <div class="photo-caption">田間小路，奔跑的童年</div>
+      </div>
+      <div class="col-text">
+        <div class="ch-tag"><span class="ch-badge">起</span><span class="ch-sub">第二頁</span></div>
+        <div class="pg-title">童年模樣</div>
+        <div class="pg-subtitle">在田埂與院子裡奔跑的孩子</div>
+        <p class="body">那時候沒有說緣分，只有田邊的土味、埕前的陽光，和跑不完的院子。</p>
+        <p class="body">在鄉下長大的孩子，知道怎麼追著風跑，也知道怎麼在傍晚的炊煙裡找到回家的方向。彼此的名字，那時候還說不清楚，卻已經刻進了記憶裡，再也抹不去。</p>
+        <p class="body">不需要承諾，不需要語言，只是一起長大這件事，已經悄悄把兩個孩子的命運，織在了一起。</p>
+        <div class="quote"><div class="quote-text">「沒有說緣分，卻把彼此刻進了記憶裡。」</div></div>
+      </div>
+    </div>
+    <div class="pg-num-l">童　年　模　樣</div><div class="pg-num">2</div>
   </div>
+
+  <!-- P4 相遇成命運 -->
   <div class="page two-col" data-idx="4">
-    <div class="page-inner"><div class="col-photo" style="gap:12px;"><div class="ph"><div class="ph-icon">🖼️</div><div class="ph-text">青梅竹馬照片<br>少年或青年時代</div></div><div class="ph"><div class="ph-icon">🖼️</div><div class="ph-text">對門老厝場景照<br>磚牆・木門・鄉村小路</div><div class="ph-ai">★ 建議 AI 生成</div></div><div class="ph-caption">從玩伴到少年，從對門到心門</div></div><div class="col-text"><div class="ch-tag"><span class="ch-badge">承</span><span class="ch-sub">第三頁</span></div><div class="pg-title">相遇成命運</div><div class="pg-subtitle">兩小無猜，越長越近。</div><p class="body">從玩伴慢慢長成少年，一次次在對門進出，一次又一次加深印象。</p><p class="body">有些人，你不知道是從哪一天開始，已經習慣了他在你身邊。等到你發現的時候，才明白——那不是習慣，那是依靠。</p><p class="body">不知不覺，對門的那個身影，已經成為了生命裡最熟悉的風景。</p><div class="quote"><div class="quote-text">「不知不覺，早已習慣對方在身邊。」</div></div></div></div><div class="pg-num-l">相　遇　成　命　運</div><div class="pg-num">3</div>
+    <div class="page-inner">
+      <div class="col-photo" style="gap:12px;">
+        <div class="photo-frame">
+          <img src="images/youth-couple.jpg" alt="少年合照" onerror="this.parentElement.innerHTML='<div class=ph-placeholder><div class=ph-icon>🖼️</div><div class=ph-text>youth-couple.jpg<br>少年時代合照</div></div>'">
+        </div>
+        <div class="photo-frame">
+          <img src="images/old-house-gate.jpg" alt="對門老厝" onerror="this.parentElement.innerHTML='<div class=ph-placeholder><div class=ph-icon>🖼️</div><div class=ph-text>old-house-gate.jpg<br>對門磚牆木門</div><div class=ph-ai>★ AI生成</div></div>'">
+        </div>
+        <div class="photo-caption">從玩伴到少年，從對門到心門</div>
+      </div>
+      <div class="col-text">
+        <div class="ch-tag"><span class="ch-badge">承</span><span class="ch-sub">第三頁</span></div>
+        <div class="pg-title">相遇成命運</div>
+        <div class="pg-subtitle">兩小無猜，越長越近。</div>
+        <p class="body">從玩伴慢慢長成少年，一次次在對門進出，一次又一次加深印象。</p>
+        <p class="body">有些人，你不知道是從哪一天開始，已經習慣了他在你身邊。等到你發現的時候，才明白——那不是習慣，那是依靠。</p>
+        <p class="body">不知不覺，對門的那個身影，已經成為了生命裡最熟悉的風景。</p>
+        <div class="quote"><div class="quote-text">「不知不覺，早已習慣對方在身邊。」</div></div>
+      </div>
+    </div>
+    <div class="pg-num-l">相　遇　成　命　運</div><div class="pg-num">3</div>
   </div>
+
+  <!-- P5 牽手成夫妻 -->
   <div class="page two-col" data-idx="5">
-    <div class="page-inner"><div class="col-photo"><div class="ph" style="aspect-ratio:4/3;"><div class="ph-icon">🖼️</div><div class="ph-text">結婚照・夫妻合照<br>（有親筆註解文字<br>老照片元素）</div></div><div class="ph-caption">那一天，青梅竹馬，成了人生伴侶</div></div><div class="col-text"><div class="ch-tag"><span class="ch-badge">承</span><span class="ch-sub">第四頁</span></div><div class="pg-title">牽手成夫妻</div><div class="pg-subtitle">在母親的手裡，我們成了夫妻。</div><p class="body">母親撮合，像是上天借了一雙手，把兩個從小認識的孩子，正式交付給彼此。</p><p class="body">從「青梅竹馬」到「人生伴侶」，那一步，走得並不遠，卻走了大半輩子的前因。</p><p class="body">結婚的那一天，我們沒有轟轟烈烈的承諾，卻有一種篤定——就是你了，這一輩子。</p><div class="quote"><div class="quote-text">「從青梅竹馬，轉成人生伴侶，開始共同面對生活與責任。」</div></div></div></div><div class="pg-num-l">牽　手　成　夫　妻</div><div class="pg-num">4</div>
+    <div class="page-inner">
+      <div class="col-photo">
+        <div class="photo-frame">
+          <img src="images/wedding.jpg" alt="結婚照" onerror="this.parentElement.innerHTML='<div class=ph-placeholder><div class=ph-icon>🖼️</div><div class=ph-text>wedding.jpg<br>結婚照或夫妻合照</div></div>'">
+        </div>
+        <div class="photo-caption">那一天，青梅竹馬，成了人生伴侶</div>
+      </div>
+      <div class="col-text">
+        <div class="ch-tag"><span class="ch-badge">承</span><span class="ch-sub">第四頁</span></div>
+        <div class="pg-title">牽手成夫妻</div>
+        <div class="pg-subtitle">在母親的手裡，我們成了夫妻。</div>
+        <p class="body">母親撮合，像是上天借了一雙手，把兩個從小認識的孩子，正式交付給彼此。</p>
+        <p class="body">從「青梅竹馬」到「人生伴侶」，那一步，走得並不遠，卻走了大半輩子的前因。</p>
+        <p class="body">結婚的那一天，我們沒有轟轟烈烈的承諾，卻有一種篤定——就是你了，這一輩子。</p>
+        <div class="quote"><div class="quote-text">「從青梅竹馬，轉成人生伴侶，開始共同面對生活與責任。」</div></div>
+      </div>
+    </div>
+    <div class="pg-num-l">牽　手　成　夫　妻</div><div class="pg-num">4</div>
   </div>
+
+  <!-- P6 走出去的路（三張軍旅照） -->
   <div class="page two-col" data-idx="6">
-    <div class="page-inner"><div class="col-photo" style="gap:10px;"><div class="ph"><div class="ph-icon">🖼️</div><div class="ph-text">民國70年 南沙群島<br>海上艦艇指揮台</div></div><div class="ph"><div class="ph-icon">🖼️</div><div class="ph-text">民國75年 中山堂<br>晉升少校（27歲）</div></div><div class="ph"><div class="ph-icon">🖼️</div><div class="ph-text">民國77年 政戰學校<br>後備軍人新春團聚（29歲）</div></div></div><div class="col-text"><div class="ch-tag"><span class="ch-badge">承</span><span class="ch-sub">第五頁</span></div><div class="pg-title">走出去的路</div><div class="pg-subtitle">我把六年的青春交給軍旅。</div><p class="body">民國六十六年，進入陸軍官校專修班四十五期，六年的軍中磨練，讓一個年輕人在砲聲與號角裡，學會了責任與擔當。</p><p class="body">民國七十三年退伍。從南沙群島、到中山堂的授階典禮、到政治作戰學校的新春團聚，那些身影，是青春最鮮明的印記。</p><p class="body">那段日子，相聚的時間少，所以每一次回家，都特別珍惜。</p><div class="quote"><div class="quote-text">「六年軍旅，是生命最硬朗的一頁。」</div></div></div></div><div class="pg-num-l">走　出　去　的　路</div><div class="pg-num">5</div>
+    <div class="page-inner">
+      <div class="col-photo" style="gap:10px;">
+        <div class="photo-frame"><img src="images/military-nansha.jpg" alt="南沙群島" onerror="this.parentElement.innerHTML='<div class=ph-placeholder><div class=ph-icon>🖼️</div><div class=ph-text>military-nansha.jpg<br>南沙群島艦艇照</div></div>'"></div>
+        <div class="photo-frame"><img src="images/military-promote.jpg" alt="晉升少校" onerror="this.parentElement.innerHTML='<div class=ph-placeholder><div class=ph-icon>🖼️</div><div class=ph-text>military-promote.jpg<br>中山堂晉升少校</div></div>'"></div>
+        <div class="photo-frame"><img src="images/military-gathering.jpg" alt="政戰學校" onerror="this.parentElement.innerHTML='<div class=ph-placeholder><div class=ph-icon>🖼️</div><div class=ph-text>military-gathering.jpg<br>政戰學校新春團聚</div></div>'"></div>
+      </div>
+      <div class="col-text">
+        <div class="ch-tag"><span class="ch-badge">承</span><span class="ch-sub">第五頁</span></div>
+        <div class="pg-title">走出去的路</div>
+        <div class="pg-subtitle">我把六年的青春交給軍旅。</div>
+        <p class="body">民國六十六年，進入陸軍官校專修班四十五期，六年的軍中磨練，讓一個年輕人在砲聲與號角裡，學會了責任與擔當。</p>
+        <p class="body">民國七十三年退伍。從南沙群島、到中山堂的授階典禮、到政治作戰學校的新春團聚，那些身影，是青春最鮮明的印記。</p>
+        <p class="body">那段日子，相聚的時間少，所以每一次回家，都特別珍惜。</p>
+        <div class="quote"><div class="quote-text">「六年軍旅，是生命最硬朗的一頁。」</div></div>
+      </div>
+    </div>
+    <div class="pg-num-l">走　出　去　的　路</div><div class="pg-num">5</div>
   </div>
+
+  <!-- P7 回頭為家打拼 -->
   <div class="page two-col" data-idx="7">
-    <div class="page-inner"><div class="col-photo" style="gap:12px;"><div class="ph"><div class="ph-icon">🖼️</div><div class="ph-text">夫妻在印刷廠忙碌的場景<br>機器旁・紙張堆疊・一起工作</div><div class="ph-ai">★ AI生成</div></div><div class="ph"><div class="ph-icon">🖼️</div><div class="ph-text">老式印刷機・工作台<br>年代感氛圍</div><div class="ph-ai">★ AI生成</div></div></div><div class="col-text"><div class="ch-tag"><span class="ch-badge">轉</span><span class="ch-sub">第六頁</span></div><div class="pg-title">回頭，為家打拼</div><div class="pg-subtitle">印刷機聲裡，我撐起一個家。</div><p class="body">退伍之後，投入印刷業。日復一日，機器的聲音是背景，家人的笑聲是目標。</p><p class="body">那是一種平凡卻厚重的打拼——不說辛苦，只是繼續。把孩子養大，把家穩住，把每一個明天都撐過去。</p><p class="body">直到民國一百零四年退休，印刷業伴隨了他近三十年的歲月。那些機器的聲響，是一個父親最深情的低語。</p><div class="quote"><div class="quote-text">「退休前的三十年，機器聲是最忠實的陪伴。」</div></div></div></div><div class="pg-num-l">回　頭　為　家　打　拼</div><div class="pg-num">6</div>
+    <div class="page-inner">
+      <div class="col-photo" style="gap:12px;">
+        <div class="photo-frame"><img src="images/printing-couple.jpg" alt="印刷廠夫妻工作" onerror="this.parentElement.innerHTML='<div class=ph-placeholder><div class=ph-icon>🖼️</div><div class=ph-text>printing-couple.jpg<br>夫妻在印刷廠忙碌</div><div class=ph-ai>★ AI</div></div>'"></div>
+        <div class="photo-frame"><img src="images/printing-machine.jpg" alt="老式印刷機" onerror="this.parentElement.innerHTML='<div class=ph-placeholder><div class=ph-icon>🖼️</div><div class=ph-text>printing-machine.jpg<br>老式印刷機</div><div class=ph-ai>★ AI</div></div>'"></div>
+      </div>
+      <div class="col-text">
+        <div class="ch-tag"><span class="ch-badge">轉</span><span class="ch-sub">第六頁</span></div>
+        <div class="pg-title">回頭，為家打拼</div>
+        <div class="pg-subtitle">印刷機聲裡，我撐起一個家。</div>
+        <p class="body">退伍之後，投入印刷業。日復一日，機器的聲音是背景，家人的笑聲是目標。</p>
+        <p class="body">那是一種平凡卻厚重的打拼——不說辛苦，只是繼續。把孩子養大，把家穩住，把每一個明天都撐過去。</p>
+        <p class="body">直到民國一百零四年退休，印刷業伴隨了他近三十年的歲月。那些機器的聲響，是一個父親最深情的低語。</p>
+        <div class="quote"><div class="quote-text">「退休前的三十年，機器聲是最忠實的陪伴。」</div></div>
+      </div>
+    </div>
+    <div class="pg-num-l">回　頭　為　家　打　拼</div><div class="pg-num">6</div>
   </div>
+
+  <!-- P8 人生換檔 -->
   <div class="page two-col" data-idx="8">
-    <div class="page-inner"><div class="col-photo"><div class="ph"><div class="ph-icon">🖼️</div><div class="ph-text">住家外觀・門口<br>客廳・家中生活照</div></div><div class="ph-caption">大林透天厝，從忙碌轉為安靜</div></div><div class="col-text"><div class="ch-tag"><span class="ch-badge">轉</span><span class="ch-sub">第七頁</span></div><div class="pg-title">人生換檔</div><div class="pg-subtitle">在大林，把日子慢慢放慢。</div><p class="body">退休後，搬到大林的三樓透天厝。那是一個不一樣的節奏，從奔忙轉為悠然。</p><p class="body">每天聽風、種花、聽家人說話。日子不再計算產量，而是計算陽光照進來的角度、花開的時間，還有和她一起喝茶的下午。</p><p class="body">「慢下來」，原來是一種需要練習的幸福。練好了，才明白，這才是生命最想要的模樣。</p><div class="quote"><div class="quote-text">「退休後才懂：把日子慢慢過，才是真正的富足。」</div></div></div></div><div class="pg-num-l">人　生　換　檔</div><div class="pg-num">7</div>
+    <div class="page-inner">
+      <div class="col-photo">
+        <div class="photo-frame"><img src="images/home-dalin.jpg" alt="大林住家" onerror="this.parentElement.innerHTML='<div class=ph-placeholder><div class=ph-icon>🖼️</div><div class=ph-text>home-dalin.jpg<br>大林透天厝或家中生活照</div></div>'"></div>
+        <div class="photo-caption">大林透天厝，從忙碌轉為安靜</div>
+      </div>
+      <div class="col-text">
+        <div class="ch-tag"><span class="ch-badge">轉</span><span class="ch-sub">第七頁</span></div>
+        <div class="pg-title">人生換檔</div>
+        <div class="pg-subtitle">在大林，把日子慢慢放慢。</div>
+        <p class="body">退休後，搬到大林的三樓透天厝。那是一個不一樣的節奏，從奔忙轉為悠然。</p>
+        <p class="body">每天聽風、種花、聽家人說話。日子不再計算產量，而是計算陽光照進來的角度、花開的時間，還有和她一起喝茶的下午。</p>
+        <p class="body">「慢下來」，原來是一種需要練習的幸福。練好了，才明白，這才是生命最想要的模樣。</p>
+        <div class="quote"><div class="quote-text">「退休後才懂：把日子慢慢過，才是真正的富足。」</div></div>
+      </div>
+    </div>
+    <div class="pg-num-l">人　生　換　檔</div><div class="pg-num">7</div>
   </div>
+
+  <!-- P9 下一代的故事 -->
   <div class="page two-col" data-idx="9">
-    <div class="page-inner"><div class="col-photo" style="gap:8px;"><div class="ph"><div class="ph-icon">🖼️</div><div class="ph-text">全家福照片</div></div><div class="ph"><div class="ph-icon">🖼️</div><div class="ph-text">兒子軍服照</div></div><div class="ph"><div class="ph-icon">🖼️</div><div class="ph-text">女兒美容工作室近照</div></div></div><div class="col-text"><div class="ch-tag"><span class="ch-badge">轉</span><span class="ch-sub">第八頁</span></div><div class="pg-title">下一代的故事</div><div class="pg-subtitle">看著孩子走我沒走過的路。</div><p class="body">兩個兒子，走上了職業軍人的路，穿上軍服的那一刻，像是父親年輕時候的影子，又走進了另一個時代的故事裡。</p><p class="body">女兒在家成立美容工作室，用自己的雙手，在熟悉的地方闖出一片天。</p><p class="body">看著他們長大、離家、成家，才明白人生裡的「守護」，從來不只是夫妻之間的相守——也包括那一份靜靜的、不說破的，親子間最深的陪伴。</p><div class="quote"><div class="quote-text">「守護，不只是夫妻之間，也是父母對孩子最深的愛。」</div></div></div></div><div class="pg-num-l">下　一　代　的　故　事</div><div class="pg-num">8</div>
+    <div class="page-inner">
+      <div class="col-photo" style="gap:8px;">
+        <div class="photo-frame"><img src="images/family.jpg" alt="全家福" onerror="this.parentElement.innerHTML='<div class=ph-placeholder><div class=ph-icon>🖼️</div><div class=ph-text>family.jpg<br>全家福照片</div></div>'"></div>
+        <div class="photo-frame"><img src="images/son-military.jpg" alt="兒子軍服照" onerror="this.parentElement.innerHTML='<div class=ph-placeholder><div class=ph-icon>🖼️</div><div class=ph-text>son-military.jpg<br>兒子軍服照</div></div>'"></div>
+        <div class="photo-frame"><img src="images/daughter-studio.jpg" alt="女兒工作室" onerror="this.parentElement.innerHTML='<div class=ph-placeholder><div class=ph-icon>🖼️</div><div class=ph-text>daughter-studio.jpg<br>女兒美容工作室</div></div>'"></div>
+      </div>
+      <div class="col-text">
+        <div class="ch-tag"><span class="ch-badge">轉</span><span class="ch-sub">第八頁</span></div>
+        <div class="pg-title">下一代的故事</div>
+        <div class="pg-subtitle">看著孩子走我沒走過的路。</div>
+        <p class="body">兩個兒子，走上了職業軍人的路，穿上軍服的那一刻，像是父親年輕時候的影子，又走進了另一個時代的故事裡。</p>
+        <p class="body">女兒在家成立美容工作室，用自己的雙手，在熟悉的地方闖出一片天。</p>
+        <p class="body">看著他們長大、離家、成家，才明白人生裡的「守護」，從來不只是夫妻之間的相守——也包括那一份靜靜的、不說破的，親子間最深的陪伴。</p>
+        <div class="quote"><div class="quote-text">「守護，不只是夫妻之間，也是父母對孩子最深的愛。」</div></div>
+      </div>
+    </div>
+    <div class="pg-num-l">下　一　代　的　故　事</div><div class="pg-num">8</div>
   </div>
+
+  <!-- P10 回頭看才懂緣分 -->
   <div class="page two-col" data-idx="10">
-    <div class="page-inner"><div class="col-photo"><div class="ph"><div class="ph-icon">🖼️</div><div class="ph-text">夫妻中年或近照<br>眼神交流、互動自然的合照</div></div><div class="ph-caption">從三歲相遇，到白髮在握</div></div><div class="col-text"><div class="ch-tag"><span class="ch-badge">合</span><span class="ch-sub">第九頁</span></div><div class="pg-title">回頭看，才懂緣分</div><div class="pg-subtitle">原來，早在很久以前，我就認識你了。</div><p class="body">從三歲在對門相遇，到結婚、退伍、打拼事業、退休，走過幾十年，回頭再看這一條路，才終於明白——</p><p class="body">這不是巧合。每一次相遇、每一次分離、每一次回頭，都是命運一次次精心的安排。</p><p class="body">緣分不是找來的，是用一輩子走出來的。而我們，幸好都走在同一條路上。</p><div class="quote"><div class="quote-text">「從三歲相遇，到白頭，才真正明白：這是命運的安排。」</div></div></div></div><div class="pg-num-l">回　頭　看　才　懂　緣　分</div><div class="pg-num">9</div>
+    <div class="page-inner">
+      <div class="col-photo">
+        <div class="photo-frame"><img src="images/couple-recent.jpg" alt="夫妻近照" onerror="this.parentElement.innerHTML='<div class=ph-placeholder><div class=ph-icon>🖼️</div><div class=ph-text>couple-recent.jpg<br>夫妻中年或近照</div></div>'"></div>
+        <div class="photo-caption">從三歲相遇，到白髮在握</div>
+      </div>
+      <div class="col-text">
+        <div class="ch-tag"><span class="ch-badge">合</span><span class="ch-sub">第九頁</span></div>
+        <div class="pg-title">回頭看，才懂緣分</div>
+        <div class="pg-subtitle">原來，早在很久以前，我就認識你了。</div>
+        <p class="body">從三歲在對門相遇，到結婚、退伍、打拼事業、退休，走過幾十年，回頭再看這一條路，才終於明白——</p>
+        <p class="body">這不是巧合。每一次相遇、每一次分離、每一次回頭，都是命運一次次精心的安排。</p>
+        <p class="body">緣分不是找來的，是用一輩子走出來的。而我們，幸好都走在同一條路上。</p>
+        <div class="quote"><div class="quote-text">「從三歲相遇，到白頭，才真正明白：這是命運的安排。」</div></div>
+      </div>
+    </div>
+    <div class="pg-num-l">回　頭　看　才　懂　緣　分</div><div class="pg-num">9</div>
   </div>
+
+  <!-- P11 給下輩子留句話 -->
   <div class="page two-col" data-idx="11">
-    <div class="page-inner"><div class="col-photo"><div class="ph"><div class="ph-icon">🖼️</div><div class="ph-text">夫妻牽手照・背影<br>夕陽照</div></div><div class="ph-caption">夕陽下，最美的身影</div></div><div class="col-text"><div class="ch-tag"><span class="ch-badge">合</span><span class="ch-sub">第十頁</span></div><div class="pg-title">給下輩子留句話</div><div class="pg-subtitle">如何讓你遇見我，在我最美麗的時刻。</div><p class="body">席慕蓉說：「如何讓你遇見我，在我最美麗的時刻。」</p><p class="body">讀這句話的時候，想起了那條鄉下的小路，想起了對門的身影，想起了那個三歲的孩子，和另一個三歲的她。</p><p class="body">如果還有來生，我仍想站在那條路的這一端，等你從對門走出來，然後說：「哦，是你啊。」</p><div class="quote"><div class="quote-text">「如果還有來生，仍想與你相遇、相守。」</div></div></div></div><div class="pg-num-l">給　下　輩　子　留　句　話</div><div class="pg-num">10</div>
+    <div class="page-inner">
+      <div class="col-photo">
+        <div class="photo-frame"><img src="images/couple-sunset.jpg" alt="牽手夕陽" onerror="this.parentElement.innerHTML='<div class=ph-placeholder><div class=ph-icon>🖼️</div><div class=ph-text>couple-sunset.jpg<br>夫妻牽手夕陽照</div></div>'"></div>
+        <div class="photo-caption">夕陽下，最美的身影</div>
+      </div>
+      <div class="col-text">
+        <div class="ch-tag"><span class="ch-badge">合</span><span class="ch-sub">第十頁</span></div>
+        <div class="pg-title">給下輩子留句話</div>
+        <div class="pg-subtitle">如何讓你遇見我，在我最美麗的時刻。</div>
+        <p class="body">席慕蓉說：「如何讓你遇見我，在我最美麗的時刻。」</p>
+        <p class="body">讀這句話的時候，想起了那條鄉下的小路，想起了對門的身影，想起了那個三歲的孩子，和另一個三歲的她。</p>
+        <p class="body">如果還有來生，我仍想站在那條路的這一端，等你從對門走出來，然後說：「哦，是你啊。」</p>
+        <div class="quote"><div class="quote-text">「如果還有來生，仍想與你相遇、相守。」</div></div>
+      </div>
+    </div>
+    <div class="pg-num-l">給　下　輩　子　留　句　話</div><div class="pg-num">10</div>
   </div>
+
+  <!-- P12 結尾 -->
   <div class="page full-text" data-idx="12">
-    <div class="page-inner"><div class="orn">✦ ✦ ✦</div><div class="pg-title">我們這一生的溫柔</div><div class="divider"><span>✦</span></div><div class="ph" style="width:min(240px, 60%); margin:12px auto;"><div class="ph-icon">🖼️</div><div class="ph-text">在平凡日子裡的不平凡<br>現在親友眼中依然相守的我們</div></div><p class="body">從三歲在對門相遇到如今白髮在握，我們沒有說過太多華麗的承諾，卻用每一天的陪伴，寫完一句最深的話：</p><div class="quote" style="max-width:500px;"><div class="quote-text">「此生相逢為約，一生為你而守。」</div></div><p class="body">如果真有下輩子，我仍會在那條鄉下小路的對門等你，只為再說一句：</p><div><div style="font-family:'Ma Shan Zheng',cursive; font-size:1.4rem; color:var(--gold);">「如何讓你遇見我，在我最美麗的時刻。」</div><div style="font-size:0.75rem;">——席慕蓉</div></div></div><div class="pg-num">結　尾</div>
+    <div class="page-inner">
+      <div class="orn">✦ ✦ ✦</div>
+      <div class="pg-title">我們這一生的溫柔</div>
+      <div class="divider"><span>✦</span></div>
+      <div class="photo-frame" style="width:min(240px, 60%); margin:12px auto;">
+        <img src="images/couple-today.jpg" alt="現在合照" onerror="this.parentElement.innerHTML='<div class=ph-placeholder><div class=ph-icon>🖼️</div><div class=ph-text>couple-today.jpg<br>現在親友眼中的我們</div></div>'">
+      </div>
+      <p class="body">從三歲在對門相遇到如今白髮在握，我們沒有說過太多華麗的承諾，卻用每一天的陪伴，寫完一句最深的話：</p>
+      <div class="quote" style="max-width:500px;"><div class="quote-text">「此生相逢為約，一生為你而守。」</div></div>
+      <p class="body">如果真有下輩子，我仍會在那條鄉下小路的對門等你，只為再說一句：</p>
+      <div><div style="font-family:'Ma Shan Zheng',cursive; font-size:1.4rem; color:var(--gold);">「如何讓你遇見我，在我最美麗的時刻。」</div><div style="font-size:0.75rem;">——席慕蓉</div></div>
+    </div>
+    <div class="pg-num">結　尾</div>
   </div>
+
+  <!-- P13 傳承 -->
   <div class="page full-text" data-idx="13">
-    <div class="page-inner"><div class="orn">✦ ✦ ✦</div><div class="pg-title">傳給下一代</div><div class="divider"><span>✦</span></div><div class="ph" style="width:min(200px,50%);"><div class="ph-icon">🖼️</div><div class="ph-text">全家福照片</div></div><div class="ending-lines"><div class="eline">願你們也能在茫茫人海中，</div><div class="eline">遇見那個願意陪你走一輩子平凡日子的人，</div><div class="eline">像爸爸媽媽一樣，</div><div class="eline gold">不求轟轟烈烈，</div><div class="eline gold">只求相守一生。</div></div><div class="divider"><span>✦</span></div><div style="margin-top:12px;"><div style="letter-spacing:2px;">蔡縉譽　生命故事書</div><div style="font-size:0.7rem;">國立中正大學・慈濟數位 C+1・2026</div></div></div><div class="pg-num">傳　承</div>
+    <div class="page-inner">
+      <div class="orn">✦ ✦ ✦</div>
+      <div class="pg-title">傳給下一代</div>
+      <div class="divider"><span>✦</span></div>
+      <div class="photo-frame" style="width:min(200px,50%); margin:0 auto;">
+        <img src="images/family-new.jpg" alt="全家福" onerror="this.parentElement.innerHTML='<div class=ph-placeholder><div class=ph-icon>🖼️</div><div class=ph-text>family-new.jpg<br>全家福照片</div></div>'">
+      </div>
+      <div class="ending-lines">
+        <div class="eline">願你們也能在茫茫人海中，</div>
+        <div class="eline">遇見那個願意陪你走一輩子平凡日子的人，</div>
+        <div class="eline">像爸爸媽媽一樣，</div>
+        <div class="eline gold">不求轟轟烈烈，</div>
+        <div class="eline gold">只求相守一生。</div>
+      </div>
+      <div class="divider"><span>✦</span></div>
+      <div style="margin-top:12px;"><div style="letter-spacing:2px;">蔡縉譽　生命故事書</div><div style="font-size:0.7rem;">國立中正大學・慈濟數位 C+1・2026</div></div>
+    </div>
+    <div class="pg-num">傳　承</div>
   </div>
 </div>
 
